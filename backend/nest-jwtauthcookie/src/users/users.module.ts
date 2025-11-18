@@ -1,0 +1,19 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersService } from './users.service';
+import { UsersController } from './users.controller';
+import { User } from './users.entity';
+import { JwtModule } from '@nestjs/jwt';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([User]),
+    JwtModule.register({
+      secret: process.env.JWT_SECRET || 'MY_SECRET_KEY',
+      signOptions: { expiresIn: '15m' },
+    }),
+  ],
+  providers: [UsersService],
+  controllers: [UsersController],
+})
+export class UsersModule {}
